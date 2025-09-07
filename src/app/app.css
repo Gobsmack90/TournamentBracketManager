@@ -1,0 +1,8 @@
+.background {
+  @apply w-lvw h-lvh;
+
+  background-image: url('/radpack_6b.jpg');
+  background-color: black;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}

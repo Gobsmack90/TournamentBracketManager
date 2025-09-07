@@ -1,0 +1,12 @@
+<section class="mt-12 flex justify-center gap-20">
+  @for (nav of navArr; track nav.title) {
+  <div class="bg-linear-to-bl from-purple-500 to-pink-500 rounded-4xl shadow-lg/50 shadow-pink-500">
+    <a
+      class="block m-1 h-20 w-40 rounded-4xl bg-linear-to-bl from-black hover:from-purple-950 to-purple-900 hover:to-purple-600 text-center text-4xl leading-28 borel-regular text-purple-500 hover:text-purple-300 text-shadow-lg/30 text-shadow-purple-500 hover:text-shadow-purple-300"
+      routerLink="{{ nav.link }}"
+    >
+      {{ nav.title }}
+    </a>
+  </div>
+  }
+</section>

@@ -1,0 +1,40 @@
+<div
+  class="h-36 w-56 p-1 bg-linear-to-bl from-purple-500 to-pink-500 rounded-xl shadow-lg/50 shadow-pink-500"
+>
+  <div class="h-full p-1 rounded-xl bg-linear-to-bl from-black to-purple-900 flex flex-col">
+    @for (player of matchup.players; track player.id) {
+    <div
+      (click)="handlePlayerClick(player.id)"
+      class="border-b-2 border-b-purple-900 last:border-b-0 flex justify-between p-1"
+      [ngClass]="{
+        'hover:rounded hover:bg-linear-to-bl hover:from-purple-950 hover:to-purple-600 cursor-pointer':
+          !matchup.winner,
+        'rounded bg-linear-to-bl from-purple-950 to-purple-600':
+          matchup.winner && matchup.winner === player.id
+      }"
+    >
+      <div class="flex flex-col">
+        <div class="text-purple-100 text-shadow-lg/30 text-shadow-purple-500 text-xl anta-regular">
+          {{ player.name }}
+        </div>
+        @if (player.team) {
+        <div class="text-purple-400 anta-regular">
+          {{ player.team }}
+        </div>
+        }
+      </div>
+      @if (player.specialty || player.origin || player.mmr) {
+      <div class="flex flex-col justify-end text-right">
+        @if (player.mmr) {
+        <div class="text-purple-300 oswald-regular text-sm">{{ player.mmr }}</div>
+        } @if (player.specialty) {
+        <div class="text-purple-400 oswald-regular text-xs">{{ player.specialty }}</div>
+        } @if (player.origin) {
+        <div class="text-purple-400 oswald-regular text-xs">{{ player.origin }}</div>
+        }
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

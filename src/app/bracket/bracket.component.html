@@ -1,0 +1,27 @@
+<div class="mt-12 h-10/12 overflow-auto">
+  @if (isLoading) {
+  <div class="flex justify-center">
+    <div
+      class="h-40 w-40 p-1 bg-linear-to-bl from-purple-500 to-pink-500 rounded-full shadow-lg/50 shadow-pink-500"
+    >
+      <div
+        class="flex flex-col justify-center h-full rounded-full bg-linear-to-bl from-purple-950 to-purple-600 text-center text-2xl borel-regular text-purple-300 text-shadow-lg/30 text-shadow-purple-300"
+      >
+        Loading...
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="flex justify-center">
+    <div class="flex flex-row gap-x-12">
+      @for (column of arrangedRounds; track $index) {
+      <div class="flex flex-col gap-y-6 justify-around">
+        @for (matchup of column; track matchup.id) {
+        <app-bracket-matchup [matchup]="matchup"></app-bracket-matchup>
+        }
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>
